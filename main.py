@@ -28,7 +28,7 @@ def add_subject():
     study_mode = request_data["studyMode"]
 
     result = Database.add_subject(user_id, study_mode)
-    return {"db result": jsonify(result)}
+    return "db result: " + result
     return jsonify(result)
 
 @app.route("/add_survey", methods=["POST"])
