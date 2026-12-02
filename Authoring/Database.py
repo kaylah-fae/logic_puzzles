@@ -22,14 +22,8 @@ def add_subject(user_id, mode):
         "user_id": user_id,
         "mode": mode,
     }
-    userDB.insert_one(user_template)
-    return 1
-
-
-def add_survey(user, data):
-    data["userId"] = user
-    survey_db.insert_one(data)
-    return 1
+    u = userDB.insert_one(user_template)
+    return u
 
 
 def add_game_play_instance(user, start_time):
@@ -38,14 +32,14 @@ def add_game_play_instance(user, start_time):
         "startTime": start_time,
     }
     i = gameplay_db.insert_one(gameplay_template)
-    return str(i.inserted_id)
+    return i
 
 
 def add_event(gameplayId, event):
 
     event["gameplayId"] = gameplayId
-    event_db.insert_one(event)
-    return 1
+    e = event_db.insert_one(event)
+    return e
 
 
 def merge_dicts(di1, di2):
