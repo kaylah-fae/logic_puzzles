@@ -16,40 +16,8 @@ def add_subject():
     success, db_id = Database.add_subject(user_id, study_mode)
     print(db_id)
     if not success:
-        return (
-            jsonify(isError=True, message="Error adding user", statusCode=500),
-            500,
-        )
-    return (
-        jsonify(
-            isError=False, message="Success adding user", statusCode=200, data=db_id
-        ),
-        200,
-    )
-
-
-@app.route("/add_survey", methods=["POST"])
-@cross_origin()
-def add_survey():
-
-    request_data = request.get_json()
-
-    userId = request_data["userId"]
-    data = request_data["data"]
-    success, db_id = Database.add_survey(userId, data)
-    print(db_id)
-
-    if not success:
-        return (
-            jsonify(isError=True, message="Error adding user", statusCode=500),
-            500,
-        )
-    return (
-        jsonify(
-            isError=False, message="Success adding user", statusCode=200, data=db_id
-        ),
-        200,
-    )
+        return jsonify({}, status=500, message="Error adding user")
+    return jsonify({"db_id": db_id}, statusCode=200, message="Success adding user")
 
 
 @app.route("/add_game_play_instance", methods=["POST"])
@@ -64,16 +32,8 @@ def add_game_play_instance():
     print(db_id)
 
     if not success:
-        return (
-            jsonify(isError=True, message="Error adding user", statusCode=500),
-            500,
-        )
-    return (
-        jsonify(
-            isError=False, message="Success adding user", statusCode=200, data=db_id
-        ),
-        200,
-    )
+        return jsonify({}, status=500, message="Error adding gameplay instance")
+    return jsonify({"db_id": db_id}, statusCode=200, message="Success adding gameplay instance")
 
 
 @app.route("/add_event", methods=["POST"])
@@ -87,16 +47,8 @@ def add_event():
     success, db_id = Database.add_event(gameplay_id, event)
     print(db_id)
     if not success:
-        return (
-            jsonify(isError=True, message="Error adding user", statusCode=500),
-            500,
-        )
-    return (
-        jsonify(
-            isError=False, message="Success adding user", statusCode=200, data=db_id
-        ),
-        200,
-    )
+        return jsonify({}, status=500, message="Error adding event")
+    return jsonify({"db_id": db_id}, statusCode=200, message="Success adding event")
 
 
 if __name__ == "__main__":
