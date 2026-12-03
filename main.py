@@ -17,7 +17,9 @@ def add_subject():
     print(db_id)
     if not success:
         return jsonify({}, status=500, message="Error adding user")
-    return jsonify(data={"db_id": db_id}, statusCode=200, message="Success adding user")
+    return jsonify(
+        data={"db_id": str(db_id)}, statusCode=200, message="Success adding user"
+    )
 
 
 @app.route("/add_game_play_instance", methods=["POST"])
@@ -34,7 +36,7 @@ def add_game_play_instance():
     if not success:
         return jsonify({}, status=500, message="Error adding gameplay instance")
     return jsonify(
-        data={"db_id": db_id},
+        data={"db_id": str(db_id)},
         statusCode=200,
         message="Success adding gameplay instance",
     )
@@ -53,7 +55,7 @@ def add_event():
     if not success:
         return jsonify({}, status=500, message="Error adding event")
     return jsonify(
-        data={"db_id": db_id}, statusCode=200, message="Success adding event"
+        data={"db_id": str(db_id)}, statusCode=200, message="Success adding event"
     )
 
 
