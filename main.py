@@ -14,8 +14,12 @@ def add_subject():
     study_mode = request_data["studyMode"]
 
     success, db_id = Database.add_subject(user_id, study_mode)
+    print(db_id)
     if not success:
-        return jsonify(isError=True, message="Error adding user", statusCode=500)
+        return (
+            jsonify(isError=True, message="Error adding user", statusCode=500),
+            500,
+        )
     return (
         jsonify(
             isError=False, message="Success adding user", statusCode=200, data=db_id
@@ -33,9 +37,13 @@ def add_survey():
     userId = request_data["userId"]
     data = request_data["data"]
     success, db_id = Database.add_survey(userId, data)
+    print(db_id)
 
     if not success:
-        return jsonify(isError=True, message="Error adding user", statusCode=500)
+        return (
+            jsonify(isError=True, message="Error adding user", statusCode=500),
+            500,
+        )
     return (
         jsonify(
             isError=False, message="Success adding user", statusCode=200, data=db_id
@@ -53,9 +61,13 @@ def add_game_play_instance():
     success, db_id = Database.add_game_play_instance(
         request_data["userId"], request_data["startTime"]
     )
+    print(db_id)
 
     if not success:
-        return jsonify(isError=True, message="Error adding user", statusCode=500)
+        return (
+            jsonify(isError=True, message="Error adding user", statusCode=500),
+            500,
+        )
     return (
         jsonify(
             isError=False, message="Success adding user", statusCode=200, data=db_id
@@ -73,8 +85,12 @@ def add_event():
     event = request_data["event"]
 
     success, db_id = Database.add_event(gameplay_id, event)
+    print(db_id)
     if not success:
-        return jsonify(isError=True, message="Error adding user", statusCode=500)
+        return (
+            jsonify(isError=True, message="Error adding user", statusCode=500),
+            500,
+        )
     return (
         jsonify(
             isError=False, message="Success adding user", statusCode=200, data=db_id
