@@ -1,21 +1,6 @@
 from flask import Flask, render_template, request, url_for, jsonify
 from flask_cors import CORS, cross_origin
-from MapElites import evolve as map_evolve
-from HintSetToJson import category_to_json
-from HintToEnglish import (
-    hint_to_english,
-    serialized_hint_grammar,
-    deserialized_hint_grammar,
-)
-from LogicPuzzles import Category, Puzzle
-from ItterativeMapElits import evolve as itterative_evolve
-from ItterativeMapElits import EliteGrid
-import jsonpickle
-import random
 import Authoring.Database as Database
-from AddToGrammar import get_empty_before, get_empty_is, get_empty_not, get_empty_or
-import Evolution
-from insight_tree import choose_move_lazy
 
 app = Flask(__name__)
 

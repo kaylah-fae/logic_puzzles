@@ -1,9 +1,4 @@
 import pymongo
-import jsonpickle
-import json
-from ItterativeMapElits import evolve as itterative_evolve
-from ItterativeMapElits import EliteGrid
-from LogicPuzzles import Category, Puzzle
 from bson.objectid import ObjectId
 from copy import deepcopy
 import uuid
