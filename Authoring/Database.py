@@ -17,8 +17,10 @@ def add_subject(user_id, mode):
         "user_id": user_id,
         "mode": mode,
     }
-    u = userDB.insert_one(user_template)
-    return u
+    result = userDB.insert_one(user_template)
+    if not result.acknowledged:
+        return False, -1
+    return True, result.inserted_id
 
 
 def add_game_play_instance(user, start_time):
@@ -26,15 +28,19 @@ def add_game_play_instance(user, start_time):
         "userId": user,
         "startTime": start_time,
     }
-    i = gameplay_db.insert_one(gameplay_template)
-    return i
+    result = gameplay_db.insert_one(gameplay_template)
+    if not result.acknowledged:
+        return False, -1
+    return True, result.inserted_id
 
 
 def add_event(gameplayId, event):
 
     event["gameplayId"] = gameplayId
-    e = event_db.insert_one(event)
-    return e
+    result = event_db.insert_one(event)
+    if not result.acknowledged:
+        return False, -1
+    return True, result.inserted_id
 
 
 def merge_dicts(di1, di2):

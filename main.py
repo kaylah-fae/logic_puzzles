@@ -4,6 +4,7 @@ import Authoring.Database as Database
 
 app = Flask(__name__)
 
+
 @app.route("/add_subject", methods=["POST"])
 @cross_origin()
 def add_subject():
@@ -12,12 +13,16 @@ def add_subject():
     user_id = request_data["userId"]
     study_mode = request_data["studyMode"]
 
-    result = Database.add_subject(user_id, study_mode)
-    return jsonify(isError= False,
-                    message="Success adding user",
-                    statusCode= 200,
-                    data=result), 200
-    return jsonify(result)
+    success, db_id = Database.add_subject(user_id, study_mode)
+    if not success:
+        return jsonify(isError=True, message="Error adding user", statusCode=500)
+    return (
+        jsonify(
+            isError=False, message="Success adding user", statusCode=200, data=db_id
+        ),
+        200,
+    )
+
 
 @app.route("/add_survey", methods=["POST"])
 @cross_origin()
@@ -27,9 +32,16 @@ def add_survey():
 
     userId = request_data["userId"]
     data = request_data["data"]
-    result = Database.add_survey(userId, data)
+    success, db_id = Database.add_survey(userId, data)
 
-    return jsonify(result)
+    if not success:
+        return jsonify(isError=True, message="Error adding user", statusCode=500)
+    return (
+        jsonify(
+            isError=False, message="Success adding user", statusCode=200, data=db_id
+        ),
+        200,
+    )
 
 
 @app.route("/add_game_play_instance", methods=["POST"])
@@ -38,9 +50,18 @@ def add_game_play_instance():
 
     request_data = request.get_json()
 
-    result = Database.add_game_play_instance(request_data["userId"], request_data["startTime"])
+    success, db_id = Database.add_game_play_instance(
+        request_data["userId"], request_data["startTime"]
+    )
 
-    return jsonify(result)
+    if not success:
+        return jsonify(isError=True, message="Error adding user", statusCode=500)
+    return (
+        jsonify(
+            isError=False, message="Success adding user", statusCode=200, data=db_id
+        ),
+        200,
+    )
 
 
 @app.route("/add_event", methods=["POST"])
@@ -51,9 +72,16 @@ def add_event():
     gameplay_id = request_data["gameplayId"]
     event = request_data["event"]
 
-    result = Database.add_event(gameplay_id, event)
+    success, db_id = Database.add_event(gameplay_id, event)
+    if not success:
+        return jsonify(isError=True, message="Error adding user", statusCode=500)
+    return (
+        jsonify(
+            isError=False, message="Success adding user", statusCode=200, data=db_id
+        ),
+        200,
+    )
 
-    return jsonify(result)
 
 if __name__ == "__main__":
     app.run(port=3001)
