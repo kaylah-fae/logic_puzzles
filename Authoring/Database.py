@@ -6,18 +6,18 @@ import uuid
 myclient = pymongo.MongoClient("mongodb://localhost:27017/")
 
 mydb = myclient["tacticsDatabase"]
-userDB = mydb["users"]
-survey_db = mydb["surveys"]
+user_db = mydb["users"]
 gameplay_db = mydb["gameplays"]
+puzzle_db = mydb["puzzles"]
 event_db = mydb["events"]
+event_db.create_index({"idx": 1}, {"unique": True})
 
 
-def add_subject(user_id, mode):
+def add_subject(mode):
     user_template = {
-        "user_id": user_id,
         "mode": mode,
     }
-    result = userDB.insert_one(user_template)
+    result = user_db.insert_one(user_template)
     if not result.acknowledged:
         return False, -1
     return True, result.inserted_id
@@ -33,14 +33,18 @@ def add_game_play_instance(user, start_time):
         return False, -1
     return True, result.inserted_id
 
+def add_puzzle(puzzle):
+    result = puzzle_db.insert_one(puzzle)
+    
+    if not result.acknowledged:
+        return False, -1
+    return True, result.inserted_id
 
 def add_event(userId, gameplayId, event):
-    full_event = {
-        "userId": userId,
-        "gameplayId": gameplayId,
-        "event": event
-    }
-    result = event_db.insert_one(event)
+    PREV_ID = event_db.find({}, {"idx": 1}).sort({"idx": -1}).limit(1)
+    event["idx"] = PREV_ID + 1
+    full_event = {"userId": userId, "gameplayId": gameplayId, "event": event}
+    result = event_db.insert_one(full_event)
     if not result.acknowledged:
         return False, -1
     return True, result.inserted_id

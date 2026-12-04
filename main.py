@@ -41,6 +41,23 @@ def add_game_play_instance():
         message="Success adding gameplay instance",
     )
 
+@app.route("/add_puzzle", methods=["POST"])
+@cross_origin()
+def add_puzzle():
+    request_data = request.get_json()
+    
+    success, db_id = Database.add_puzzle(
+        request_data
+    )
+    print(db_id)
+
+    if not success:
+        return jsonify({}, status=500, message="Error adding puzzle")
+    return jsonify(
+        data={"db_id": str(db_id)},
+        statusCode=200,
+        message="Success adding puzzle",
+    )
 
 @app.route("/add_event", methods=["POST"])
 @cross_origin()
