@@ -34,9 +34,12 @@ def add_game_play_instance(user, start_time):
     return True, result.inserted_id
 
 
-def add_event(gameplayId, event):
-
-    event["gameplayId"] = gameplayId
+def add_event(userId, gameplayId, event):
+    full_event = {
+        "userId": userId,
+        "gameplayId": gameplayId,
+        "event": event
+    }
     result = event_db.insert_one(event)
     if not result.acknowledged:
         return False, -1

@@ -47,10 +47,11 @@ def add_game_play_instance():
 def add_event():
 
     request_data = request.get_json()
+    user_id = request_data["userId"]
     gameplay_id = request_data["gameplayId"]
     event = request_data["event"]
 
-    success, db_id = Database.add_event(gameplay_id, event)
+    success, db_id = Database.add_event(user_id, gameplay_id, event)
     print(db_id)
     if not success:
         return jsonify({}, status=500, message="Error adding event")
