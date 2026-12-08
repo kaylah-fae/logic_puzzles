@@ -11,8 +11,10 @@ gameplay_db = mydb["gameplays"]
 puzzle_db = mydb["puzzles"]
 event_db = mydb["events"]
 
-event_db.insert_one({"idx": -1})
-event_db.create_index("idx", unique=True)
+idx = "idx"
+event_db.insert_one({idx: -1})
+if idx not in event_db .index_information():
+    event_db.create_index(idx, unique=True)
 
 def add_subject(mode):
     user_template = {
