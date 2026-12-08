@@ -10,8 +10,7 @@ user_db = mydb["users"]
 gameplay_db = mydb["gameplays"]
 puzzle_db = mydb["puzzles"]
 event_db = mydb["events"]
-event_db.create_index({"idx": 1}, {"unique": True})
-
+event_db.create_index("idx", unique=True)
 
 def add_subject(mode):
     user_template = {
@@ -41,6 +40,9 @@ def add_puzzle(puzzle):
     return True, result.inserted_id
 
 def add_event(userId, gameplayId, event):
+    # index_name = "idx"
+    # if index_name not in event_db.index_information():
+    #     event_db.create_index(index_name, unique=True)
     PREV_ID = event_db.find({}, {"idx": 1}).sort({"idx": -1}).limit(1)
     event["idx"] = PREV_ID + 1
     full_event = {"userId": userId, "gameplayId": gameplayId, "event": event}
