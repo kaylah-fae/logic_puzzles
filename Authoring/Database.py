@@ -26,7 +26,7 @@ def idx(db_name):
         upsert=True,
     )
 
-    return ret.idx
+    return ret["idx"]
 
 
 def add_subject(user_id, mode):
@@ -37,7 +37,9 @@ def add_subject(user_id, mode):
     result = user_db.insert_one(user_template)
     if not result.acknowledged:
         return False, -1
-    return True, result.inserted_id
+
+    user_template["db_id"] = str(result.inserted_id)
+    return True, user_template
 
 
 def add_game_play_instance(user, start_time):
@@ -48,7 +50,8 @@ def add_game_play_instance(user, start_time):
     result = gameplay_db.insert_one(gameplay_template)
     if not result.acknowledged:
         return False, -1
-    return True, result.inserted_id
+    gameplay_template["db_id"] = str(result.inserted_id)
+    return True, gameplay_template
 
 
 def add_puzzle(puzzle):
@@ -56,7 +59,8 @@ def add_puzzle(puzzle):
 
     if not result.acknowledged:
         return False, -1
-    return True, result.inserted_id
+    puzzle["db_id"] = str(result.inserted_id)
+    return True, puzzle
 
 
 def add_event(userId, gameplayId, event):
@@ -69,7 +73,8 @@ def add_event(userId, gameplayId, event):
     result = event_db.insert_one(full_event)
     if not result.acknowledged:
         return False, -1
-    return True, result.inserted_id
+    full_event["db_id"] = str(result.inserted_id)
+    return True, full_event
 
 
 def merge_dicts(di1, di2):

@@ -13,12 +13,12 @@ def add_subject():
     user_id = request_data["userId"]
     study_mode = request_data["studyMode"]
 
-    success, db_id = Database.add_subject(user_id, study_mode)
-    print(db_id)
+    success, result = Database.add_subject(user_id, study_mode)
+    print(f"DB result: ${result}")
     if not success:
         return jsonify({}, status=500, message="Error adding user")
     return jsonify(
-        data={"db_id": str(db_id)}, statusCode=200, message="Success adding user"
+        data=result, statusCode=200, message="Success adding user"
     )
 
 
@@ -28,15 +28,15 @@ def add_game_play_instance():
 
     request_data = request.get_json()
 
-    success, db_id = Database.add_game_play_instance(
+    success, result = Database.add_game_play_instance(
         request_data["userId"], request_data["startTime"]
     )
-    print(db_id)
 
+    print(f"DB result: ${result}")
     if not success:
         return jsonify({}, status=500, message="Error adding gameplay instance")
     return jsonify(
-        data={"db_id": str(db_id)},
+        data=result,
         statusCode=200,
         message="Success adding gameplay instance",
     )
@@ -46,15 +46,15 @@ def add_game_play_instance():
 def add_puzzle():
     request_data = request.get_json()
     
-    success, db_id = Database.add_puzzle(
+    success, result = Database.add_puzzle(
         request_data
     )
-    print(db_id)
 
+    print(f"DB result: ${result}")
     if not success:
         return jsonify({}, status=500, message="Error adding puzzle")
     return jsonify(
-        data={"db_id": str(db_id)},
+        data=result,
         statusCode=200,
         message="Success adding puzzle",
     )
@@ -68,12 +68,12 @@ def add_event():
     gameplay_id = request_data["gameplayId"]
     event = request_data["event"]
 
-    success, db_id = Database.add_event(user_id, gameplay_id, event)
-    print(db_id)
+    success, result = Database.add_event(user_id, gameplay_id, event)
+    print(f"DB result: ${result}")
     if not success:
         return jsonify({}, status=500, message="Error adding event")
     return jsonify(
-        data={"db_id": str(db_id)}, statusCode=200, message="Success adding event"
+        data=result, statusCode=200, message="Success adding event"
     )
 
 
