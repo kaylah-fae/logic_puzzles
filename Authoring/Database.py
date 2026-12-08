@@ -38,7 +38,7 @@ def add_subject(user_id, mode):
     if not result.acknowledged:
         return False, -1
 
-    user_template["db_id"] = str(result.inserted_id)
+    # user_template["db_id"] = str(result.inserted_id)
     return True, user_template
 
 
