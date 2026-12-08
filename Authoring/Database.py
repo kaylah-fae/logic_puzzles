@@ -38,7 +38,9 @@ def add_subject(user_id, mode):
     if not result.acknowledged:
         return False, -1
 
-    # user_template["db_id"] = str(result.inserted_id)
+    user_template = deepcopy(user_template)
+    user_template["db_id"] = str(result.inserted_id)
+    del user_template["_id"]
     return True, user_template
 
 
@@ -50,7 +52,9 @@ def add_game_play_instance(user, start_time):
     result = gameplay_db.insert_one(gameplay_template)
     if not result.acknowledged:
         return False, -1
+    gameplay_template = deepcopy(gameplay_template)
     gameplay_template["db_id"] = str(result.inserted_id)
+    del gameplay_template["_id"]
     return True, gameplay_template
 
 
@@ -59,7 +63,9 @@ def add_puzzle(puzzle):
 
     if not result.acknowledged:
         return False, -1
+    puzzle = deepcopy(puzzle)
     puzzle["db_id"] = str(result.inserted_id)
+    del puzzle["_id"]
     return True, puzzle
 
 
@@ -73,7 +79,9 @@ def add_event(userId, gameplayId, event):
     result = event_db.insert_one(full_event)
     if not result.acknowledged:
         return False, -1
+    full_event = deepcopy(full_event)
     full_event["db_id"] = str(result.inserted_id)
+    del full_event["_id"]
     return True, full_event
 
 
