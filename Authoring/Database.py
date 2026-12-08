@@ -10,12 +10,23 @@ user_db = mydb["users"]
 gameplay_db = mydb["gameplays"]
 puzzle_db = mydb["puzzles"]
 event_db = mydb["events"]
+counter_db = mydb["counters"]
 
 idx = "idx"
 
 if idx not in event_db.index_information():
-    print(event_db.index_information())
     event_db.create_index(idx, unique=True)
+
+
+def idx(db_name):
+    ret = counter_db.find_one_and_update(
+        {"_id": db_name},
+        {"$inc": {"idx": 1}},
+        return_document=pymongo.ReturnDocument.AFTER,
+        upsert=True,
+    )
+
+    return ret.idx
 
 
 def add_subject(user_id, mode):
@@ -49,12 +60,11 @@ def add_puzzle(puzzle):
 
 
 def add_event(userId, gameplayId, event):
-    PREV_ID = event_db.find({}, {"idx": 1}).sort({"idx": -1}).limit(1)
     full_event = {
         "userId": userId,
         "gameplayId": gameplayId,
         "event": event,
-        "idx": PREV_ID + 1,
+        "idx": idx("events"),
     }
     result = event_db.insert_one(full_event)
     if not result.acknowledged:
