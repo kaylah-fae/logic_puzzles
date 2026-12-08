@@ -12,8 +12,8 @@ puzzle_db = mydb["puzzles"]
 event_db = mydb["events"]
 
 idx = "idx"
-event_db.insert_one({idx: -1})
-if idx not in event_db .index_information():
+if idx not in event_db.index_information():
+    event_db.insert_one({idx: -1})
     event_db.create_index(idx, unique=True)
 
 def add_subject(mode):
