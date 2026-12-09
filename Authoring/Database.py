@@ -44,9 +44,10 @@ def add_subject(user_id, mode):
     return True, user_template
 
 
-def add_game_play_instance(user, start_time):
+def add_game_play_instance(user, pid, start_time):
     gameplay_template = {
         "userId": user,
+        "pid": pid,
         "startTime": start_time,
     }
     result = gameplay_db.insert_one(gameplay_template)

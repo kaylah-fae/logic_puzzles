@@ -29,7 +29,7 @@ def add_game_play_instance():
     request_data = request.get_json()
 
     success, result = Database.add_game_play_instance(
-        request_data["userId"], request_data["startTime"]
+        request_data["userId"], request_data["pid"], request_data["startTime"]
     )
 
     print(f"DB result: ${result}")
