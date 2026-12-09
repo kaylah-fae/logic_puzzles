@@ -66,9 +66,10 @@ def add_event():
     request_data = request.get_json()
     user_id = request_data["userId"]
     gameplay_id = request_data["gameplayId"]
+    time = request_data["time"]
     event = request_data["event"]
 
-    success, result = Database.add_event(user_id, gameplay_id, event)
+    success, result = Database.add_event(user_id, gameplay_id, time, event)
     print(f"DB result: ${result}")
     if not success:
         return jsonify({}, status=500, message="Error adding event")
