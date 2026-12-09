@@ -70,10 +70,11 @@ def add_puzzle(puzzle):
     return True, puzzle
 
 
-def add_event(userId, gameplayId, event):
+def add_event(userId, gameplayId, time, event):
     full_event = {
         "userId": userId,
         "gameplayId": gameplayId,
+        "time": time,
         "event": event,
         "idx": idx("events"),
     }
